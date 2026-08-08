@@ -1,0 +1,149 @@
+{
+  "name": "ai-test-studio",
+  "displayName": "AI Test Studio",
+  "description": "Autonomous AI software testing engineer that dynamically generates and auto-fixes test suites.",
+  "icon": "images/marketplace-logo.svg",
+  "version": "1.0.0",
+  "publisher": "aitesthq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aitesthq/ai-test-studio"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Testing",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "testing",
+    "jest",
+    "vitest",
+    "mocha",
+    "cypress",
+    "ai",
+    "agentic",
+    "tdd"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aitesthq.generateTests",
+        "title": "AI Test Studio: Generate Tests for File",
+        "icon": {
+          "light": "images/sidebar-icon-v1-light.svg",
+          "dark": "images/sidebar-icon-v1.svg"
+        }
+      },
+      {
+        "command": "aitesthq.generateAll",
+        "title": "AI Test Studio: Generate All Missing Tests",
+        "icon": {
+          "light": "images/sidebar-icon-v1-light.svg",
+          "dark": "images/sidebar-icon-v1.svg"
+        }
+      },
+      {
+        "command": "aitesthq.fixTests",
+        "title": "AI Test Studio: Auto-Fix Test Suite",
+        "icon": {
+          "light": "images/sidebar-icon-v1-light.svg",
+          "dark": "images/sidebar-icon-v1.svg"
+        }
+      },
+      {
+        "command": "aitesthq.inline.accept",
+        "title": "Accept AI Generation",
+        "icon": "$(check)"
+      },
+      {
+        "command": "aitesthq.inline.reject",
+        "title": "Reject AI Generation",
+        "icon": "$(close)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "aitesthq.generateTests",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "aitesthq.generateTests",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "aitesthq.generateTests",
+          "group": "navigation@3",
+          "when": "resourceExtname =~ /\\.(js|jsx|ts|tsx)$/"
+        },
+        {
+          "command": "aitesthq.inline.accept",
+          "group": "navigation@1",
+          "when": "aitesthq.inReview == true"
+        },
+        {
+          "command": "aitesthq.inline.reject",
+          "group": "navigation@2",
+          "when": "aitesthq.inReview == true"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aitesthq-sidebar",
+          "title": "AI Test Studio",
+          "icon": "images/sidebar-icon-v1.svg"
+        },
+        {
+          "id": "aitesthq-progress-container",
+          "title": "AI Test Progress",
+          "icon": "images/sidebar-icon-v1.svg"
+        }
+      ]
+    },
+    "views": {
+      "aitesthq-sidebar": [
+        {
+          "type": "webview",
+          "id": "aitesthq.sidebarView",
+          "name": "Controls & Settings",
+          "icon": "images/sidebar-icon-v1.svg"
+        }
+      ],
+      "aitesthq-progress-container": [
+        {
+          "type": "webview",
+          "id": "aitesthq.progressView",
+          "name": "Live Progress",
+          "icon": "images/sidebar-icon-v1.svg"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.0"
+  }
+}
