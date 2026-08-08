@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1-light.svg">
-    <img alt="AI Test Studio Logo" src="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1.svg" width="140" height="140">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1-light.png">
+    <img alt="AI Test Studio Logo" src="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1.png" width="140" height="140">
   </picture>
   
   <h1>AI Test Studio 🧪🤖</h1>
