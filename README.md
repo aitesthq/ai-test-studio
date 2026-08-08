@@ -9,9 +9,9 @@
   <p><strong>The fully autonomous, Agentic AI testing engineer that lives directly inside your VS Code workspace.</strong></p>
 
   <p>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/visual-studio-marketplace/v/aitesthq.ai-test-studio.svg?color=007AFF&label=VS%20Code%20Marketplace" alt="VS Code Marketplace Version"></a>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/visual-studio-marketplace/d/aitesthq.ai-test-studio.svg?color=007AFF" alt="Installs"></a>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/visual-studio-marketplace/r/aitesthq.ai-test-studio.svg?color=007AFF" alt="Rating"></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-v1.0.0-007AFF.svg" alt="VS Code Marketplace Version"></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/badge/Installs-New!-007AFF.svg" alt="Installs"></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/badge/Rating-⭐⭐⭐⭐⭐-007AFF.svg" alt="Rating"></a>
     <a href="https://github.com/aitesthq/ai-test-studio"><img src="https://img.shields.io/badge/License-MIT-007AFF.svg" alt="License: MIT"></a>
   </p>
 </div>
