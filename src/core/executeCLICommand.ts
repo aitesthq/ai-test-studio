@@ -4,8 +4,11 @@ import * as path from 'path';
 import * as fs from 'fs';
 
 import { InlineReviewProvider } from '../providers/InlineReviewProvider';
+import { AITestSidebarProvider } from '../providers/SidebarProvider';
+import { AITestProgressProvider } from '../providers/ProgressSidebarProvider';
+import { ChildProcess } from 'child_process';
 
-let currentChild: any = null;
+let currentChild: ChildProcess | null = null;
 
 export function killCurrentChild() {
     if (currentChild) {
@@ -18,7 +21,7 @@ export function isCLIActive(): boolean {
     return currentChild !== null;
 }
 
-export async function executeCLICommand(context: vscode.ExtensionContext, sidebarProvider: any, progressProvider: any, inlineReviewProvider: InlineReviewProvider, command: string, args: string[], cwdPath: string, outputChannel: vscode.OutputChannel) {
+export async function executeCLICommand(context: vscode.ExtensionContext, sidebarProvider: AITestSidebarProvider, progressProvider: AITestProgressProvider, inlineReviewProvider: InlineReviewProvider, command: string, args: string[], cwdPath: string, outputChannel: vscode.OutputChannel) {
     vscode.window.withProgress({
         location: vscode.ProgressLocation.Notification,
         title: `AI Test Studio: ${command === 'generate' ? 'Generating Tests' : 'Fixing Tests'}...`,
@@ -48,29 +51,70 @@ export async function executeCLICommand(context: vscode.ExtensionContext, sideba
             const model = context.globalState.get<string>('aitesthq.model') || '';
             const baseURL = context.globalState.get<string>('aitesthq.baseURL') || '';
             const customHeaders = context.globalState.get<any>('aitesthq.customHeaders');
+            const customInstructions = context.globalState.get<string[]>('aitesthq.customInstructions') || [];
+            
+            const temperature = context.globalState.get<number>('aitesthq.temperature');
+            const maxRetries = context.globalState.get<number>('aitesthq.maxRetries');
+            const maxSteps = context.globalState.get<number>('aitesthq.maxSteps');
+            const maxExplorationSteps = context.globalState.get<number>('aitesthq.maxExplorationSteps');
+            const autoFix = context.globalState.get<boolean>('aitesthq.autoFix');
 
             if (provider !== 'custom' && !apiKey) {
                 vscode.window.showWarningMessage('Please configure your LLM Provider and API Key to start testing.', 'Open Configuration').then(selection => {
                     if (selection === 'Open Configuration') {
-                        if (sidebarProvider && sidebarProvider.webviewView) {
-                            sidebarProvider.webviewView.webview.postMessage({ type: 'open_config' });
-                        }
+                        vscode.commands.executeCommand('aitesthq.openSettings');
                     }
                 });
                 if (progressProvider && progressProvider.postMessage) progressProvider.postMessage({ type: 'progress_done' });
                 return resolve();
             }
 
-            const rcPath = path.join(cwd, '.aitestrc.json');
-            if (!fs.existsSync(rcPath)) {
-                const aitestrc: any = { provider };
-                if (model) aitestrc.model = model;
-                if (baseURL) aitestrc.baseURL = baseURL;
-                if (customHeaders) aitestrc.customHeaders = customHeaders;
-                fs.writeFileSync(rcPath, JSON.stringify(aitestrc, null, 2));
+            interface AITestConfig {
+                provider?: string;
+                model?: string;
+                baseURL?: string;
+                customHeaders?: Record<string, string>;
+                temperature?: number;
+                autoFix?: boolean;
+                maxRetries?: number;
+                maxSteps?: number;
+                maxExplorationSteps?: number;
+                customInstructions?: string[];
             }
+
+            const rcPath = path.join(cwd, '.aitestrc.json');
+            let aitestrc: AITestConfig = {
+                temperature: 0.1,
+                autoFix: true,
+                maxRetries: -1,
+                maxSteps: 50,
+                maxExplorationSteps: 5
+            };
+
+            if (fs.existsSync(rcPath)) {
+                try {
+                    const existing = JSON.parse(fs.readFileSync(rcPath, 'utf8'));
+                    aitestrc = { ...aitestrc, ...existing };
+                } catch (e) {
+                    console.warn('Failed to parse existing .aitestrc.json', e);
+                }
+            }
+
+            aitestrc.provider = provider;
+            if (model) aitestrc.model = model;
+            if (baseURL) aitestrc.baseURL = baseURL;
+            if (customHeaders) aitestrc.customHeaders = customHeaders;
             
-            const envVars: any = { ...process.env };
+            if (temperature !== undefined) aitestrc.temperature = temperature;
+            if (maxRetries !== undefined) aitestrc.maxRetries = maxRetries;
+            if (maxSteps !== undefined) aitestrc.maxSteps = maxSteps;
+            if (maxExplorationSteps !== undefined) aitestrc.maxExplorationSteps = maxExplorationSteps;
+            if (autoFix !== undefined) aitestrc.autoFix = autoFix;
+            if (customInstructions && customInstructions.length > 0) aitestrc.customInstructions = customInstructions;
+            
+            fs.writeFileSync(rcPath, JSON.stringify(aitestrc, null, 2));
+            
+            const envVars: Record<string, string> = { ...process.env as Record<string, string> };
             if (apiKey) {
                 if (provider === 'openai') envVars.OPENAI_API_KEY = apiKey;
                 else if (provider === 'deepseek') envVars.DEEPSEEK_API_KEY = apiKey;

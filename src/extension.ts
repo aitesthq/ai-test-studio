@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { executeCLICommand } from './core/executeCLICommand';
+import { executeCLICommand, killCurrentChild, isCLIActive } from './core/executeCLICommand';
 import { AITestSidebarProvider } from './providers/SidebarProvider';
 import { InlineReviewProvider } from './providers/InlineReviewProvider';
 import { AITestProgressProvider } from './providers/ProgressSidebarProvider';
@@ -62,6 +62,25 @@ export function activate(context: vscode.ExtensionContext) {
     ];
     let codeLensDisposable = vscode.languages.registerCodeLensProvider(docSelector, codeLensProvider);
     
+    // Command: Show Home Tab
+    context.subscriptions.push(
+        vscode.commands.registerCommand('aitesthq.showHome', () => {
+            if (sidebarProvider.webviewView) {
+                sidebarProvider.webviewView.webview.postMessage({ type: 'openTab', tab: 'home' });
+            }
+        })
+    );
+
+    // Command: Show Settings Tab
+    context.subscriptions.push(
+        vscode.commands.registerCommand('aitesthq.showSettings', () => {
+            vscode.commands.executeCommand('aitesthq.sidebarView.focus');
+            if (sidebarProvider.webviewView) {
+                sidebarProvider.webviewView.webview.postMessage({ type: 'openTab', tab: 'settings' });
+            }
+        })
+    );
+
     // Command: Generate Tests for File
     let generateDisposable = vscode.commands.registerCommand('aitesthq.generateTests', async (uri: vscode.Uri) => {
         const targetPath = uri ? uri.fsPath : vscode.window.activeTextEditor?.document.uri.fsPath;

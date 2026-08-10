@@ -68,6 +68,16 @@
         "command": "aitesthq.inline.reject",
         "title": "Reject AI Generation",
         "icon": "$(close)"
+      },
+      {
+        "command": "aitesthq.showHome",
+        "title": "Home",
+        "icon": "$(home)"
+      },
+      {
+        "command": "aitesthq.showSettings",
+        "title": "Settings",
+        "icon": "$(settings-gear)"
       }
     ],
     "menus": {
@@ -98,6 +108,18 @@
           "command": "aitesthq.inline.reject",
           "group": "navigation@2",
           "when": "aitesthq.inReview == true"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "aitesthq.showHome",
+          "when": "view == aitesthq.sidebarView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "aitesthq.showSettings",
+          "when": "view == aitesthq.sidebarView",
+          "group": "navigation@2"
         }
       ]
     },
@@ -138,12 +160,19 @@
     "vscode:prepublish": "npm run package",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node"
+    "build:webview": "esbuild src/webview/index.tsx --bundle --outfile=dist/webview.js --format=iife --platform=browser",
+    "package": "npm run build:webview && esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node"
   },
   "devDependencies": {
     "@types/node": "20.x",
     "@types/vscode": "^1.80.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
     "esbuild": "^0.23.0",
     "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }
