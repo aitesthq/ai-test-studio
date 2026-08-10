@@ -3,7 +3,7 @@
   "displayName": "AI Test Studio",
   "description": "Autonomous AI software testing engineer that dynamically generates and auto-fixes test suites.",
   "icon": "images/marketplace-logo.png",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "aitesthq",
   "repository": {
     "type": "git",
