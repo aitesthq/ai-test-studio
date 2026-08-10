@@ -1,7 +1,4 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1-light.png#gh-light-mode-only" width="140" height="140" alt="AI Test Studio Logo">
-  <img src="https://raw.githubusercontent.com/aitesthq/ai-test-studio/main/images/sidebar-icon-v1.png#gh-dark-mode-only" width="140" height="140" alt="AI Test Studio Logo">
-  
   <h1>AI Test Studio 🧪🤖</h1>
   <p><strong>The fully autonomous, Agentic AI testing engineer that lives directly inside your VS Code workspace.</strong></p>
 
