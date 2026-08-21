@@ -3,9 +3,7 @@
   <p><strong>The fully autonomous, Agentic AI testing engineer that lives directly inside your VS Code workspace.</strong></p>
 
   <p>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://vsmarketplacebadges.dev/version/aitesthq.ai-test-studio.svg?color=007AFF" alt="VS Code Marketplace Version"></a>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://vsmarketplacebadges.dev/installs-short/aitesthq.ai-test-studio.svg?color=007AFF" alt="Installs"></a>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://vsmarketplacebadges.dev/rating-star/aitesthq.ai-test-studio.svg?color=007AFF" alt="Rating"></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=aitesthq.ai-test-studio"><img src="https://img.shields.io/badge/VS_Code-Marketplace-007AFF?logo=visualstudiocode" alt="VS Code Marketplace"></a>
     <a href="https://github.com/aitesthq/ai-test-studio"><img src="https://img.shields.io/github/license/aitesthq/ai-test-studio?color=007AFF" alt="License: MIT"></a>
   </p>
 </div>

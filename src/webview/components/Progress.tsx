@@ -57,12 +57,28 @@ export default function Progress() {
         return () => window.removeEventListener('message', handleMessage);
     }, []);
 
-    // Auto-scroll to bottom when logs change
+    // Auto-scroll to bottom using MutationObserver to handle typewriter text expansion
     useEffect(() => {
-        if (listRef.current) {
-            listRef.current.scrollTop = listRef.current.scrollHeight;
-        }
-    }, [logs]);
+        const list = listRef.current;
+        if (!list) return;
+
+        const observer = new MutationObserver(() => {
+            if (list) list.scrollTop = list.scrollHeight;
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+
+        observer.observe(list, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+
+        // Initial scroll
+        if (list) list.scrollTop = list.scrollHeight;
+        window.scrollTo(0, document.body.scrollHeight);
+
+        return () => observer.disconnect();
+    }, [logs.length > 0]);
 
     return (
         <div className="progress-container">

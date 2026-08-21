@@ -56,8 +56,8 @@ export class AITestSidebarProvider implements vscode.WebviewViewProvider {
                     this._context.globalState.update('aitesthq.customHeaders', customHeaders);
 
                     let customInstructions = undefined;
-                    if (data.customInstructions && data.customInstructions.trim().length > 0) {
-                        customInstructions = data.customInstructions.split('\\n').map((l: string) => l.trim()).filter((l: string) => l.length > 0);
+                    if (typeof data.customInstructions === 'string' && data.customInstructions.trim().length > 0) {
+                        customInstructions = data.customInstructions.split(/\r?\n|\\n/).map((l: string) => l.trim()).filter((l: string) => l.length > 0);
                     }
                     this._context.globalState.update('aitesthq.customInstructions', customInstructions);
 
@@ -107,7 +107,7 @@ export class AITestSidebarProvider implements vscode.WebviewViewProvider {
         const customHeadersRaw = this._context.globalState.get<any>('aitesthq.customHeaders');
         const customHeaders = customHeadersRaw ? JSON.stringify(customHeadersRaw) : '';
         const customInstructionsRaw = this._context.globalState.get<string[]>('aitesthq.customInstructions') || [];
-        const customInstructions = customInstructionsRaw.join('\\n');
+        const customInstructions = customInstructionsRaw.join('\n');
         
         const temperature = this._context.globalState.get<number>('aitesthq.temperature') ?? 0.1;
         const maxRetries = this._context.globalState.get<number>('aitesthq.maxRetries') ?? -1;

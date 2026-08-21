@@ -56,6 +56,8 @@ export default function Settings() {
             ...state,
             apiKey
         });
+        // @ts-ignore
+        window.initialData = { ...window.initialData, ...state };
     };
 
     return (
